@@ -1,0 +1,285 @@
+Pyspark - It is an interface for Apache spark in python. It is not only allow you to write spark
+applications using python APIs, but also provides the pyspark shell for interactively analyzing your data
+into distributed environment.
+
+pyspark is the python api for apache spark - an open source distributed computing system that processes
+large-scale data in parallel across clusters.
+
+Benefits of Pyspark -
+
+In memory computation - It means we process data in the memory (RAM) so it is faster.
+
+Designed to cover wide range of workloads (batch processing, ML, interactive queries, Live streaming)
+Integrate with other big data tool.
+Easy & inexpensive.
+Data processing: (Batch application, SQL, ML, Graph processing)
+
+Dataframe - It is a distributed collection of data organized into names columns. It is conceptually equivalent
+to a table in a relational database or a data frame in R/Python.
+It is an API.
+
+What mounts does basically?
+It attach the external sources with databricks file storage.
+
+What are the write modes?
+
+by default if we wanted to copy a file from source to destination and that file is already present inside
+destination then it will return error that this file already present.
+
+so we can use modes here
+
+Overwrite - This will replace the older files with new file
+Append - This will keep older data and append the new data also
+Ignore - If same file already present in the destination then it will not do anything
+error - If file is already present in the destination then it will give error.
+
+By default databricks has error mode.
+
+when we write a dataframe into a mountpoint with below command df.write.csv('/mnt/output/')
+then some extra file generates what are those and why it is generating _SUCCESS, _committed_591,
+_started_5911, part-00000-tid-5?
+
+Spart doesnot write a single csv file instead it writes a directory with multiple files, because spark
+is distributed. each executor writes its own part of data.
+
+part-00000-tid-5 -
+These are actuals data files, each partition of your DataFrame becomes one or more part-xxx files.
+Example of your dataframe has 10 partitions you will see part-00000, part-00001, ... part-00009
+
+_SUCCESS -
+An empty maker file written when the job completes succefully.
+Downstream jobs/tools use this to check if the output directory is valid/complete.
+
+_committed_591 and _started_5911
+These are transactional log files created by the hadoop outputcommitter.
+_started_xxx - indicates a write attempt has started.
+_committed_xxx - indicates the attempt has committed successfully.
+they part of ensuring atomic writes (especially when writing to cloud storage like S3/ADLS)
+
+Why spark generates them -
+spark jobs are parallelized - multiple tasks write multiple part files.
+The OutputCommitter mechanism ensures data integrity
+If a task fails, incomplete files won't be marked as committed.
+The _SUCCESS file ensures reader know the dataset is complete.
+
+If you want a single csv file
+df.coalesce(1).write.mode("overwrite").csv(path)
+
+Different data types
+
+SQL
+INT: for integer values.
+BIGINT: for large integer values
+FLOAT: for floating point values
+DOUBLE: for double precision floating point values
+CHAR: for fixed-length character strings.
+VARCHAR: for variable-length character strings
+DATE: for date values
+TIMESTAMP: for timestamp values
+
+
+PYSPARK
+In PYSPARK data types are similar, but represented differently
+
+IntegerType: For integer values
+LongType: For long integer values
+FloatType: For floating point values
+DoubleType: For double precision floating point values
+StringType: For character string
+TimestampType: For timestamp values
+DateType: For date values
+
+What is StructType in PYSPARK?
+It is a type which is used to define schema inside PYSPARK and it will accept columns with type and name as
+a parameter.
+
+What is StructField in PYSPARK?
+It is used to define column inside schema in PYSPARK.
+
+schema = StructType([
+    StructField("id", IntegerType(), True),
+    StructField("name", StringType(), False),
+    StructField("age", IntegerType(), True),
+    StructField("salary", DecimalType(10, 2), True)
+])
+
+code df.schema is used to display the schema of a dataframe by default if no schema is
+
+Here In StructField first argument is column name, second argument is type and third argument is whether it is
+mandatory or not.
+df = spark.createDataFrame([], schema)
+
+Lit() - It is a function used to create a new column by adding values to that column in pyspark dataframe.
+lit('value')
+
+Cast - It is used to convert the datatypes of any columns in pyspark dataframe.
+
+We have startswith and endswith functions in pyspark sql functions module which are case sensitive means
+if we pass capital 'T' as a parameter then it won't return values starts with small 't'.
+
+but contains function is case insensitive.
+
+case and when statement in sql
+
+CASE
+    WHEN condition1 THEN result_value1
+    WHEN condition2 THEN result_value2
+    ELSE result
+END;
+
+from pyspark.sql.functions import *
+
+df1 = df.select('*',
+    when(df.ItemName=='Total income', df.Qty + 100)
+    .when (df.ItemName=='Sales', df.Qty + 200)
+    .when (df.ItemName=='Interest', df.Qty + 300)
+    .otherwise(1000).alias("NewQty")
+    )
+display(df1)
+
+What are RDDs is pyspark?
+RDD stands for resilient distributed dataset. It's a fault-tolerant, immutable collection of elements distributed
+across nodes in a cluster.
+
+RDD allow parallel transformations like (map, filter, flatmap, etc) and actions(count, collect, etc)
+
+What is the differnce between RDD, dataframe, and dataset
+
+API LEVEL -
+RDD - LOW
+DATAFRAME - HIGH
+DATASET - HIGH
+
+TYPE SAFETY
+RDD - No
+DATAFRAME - No
+DATASET - Yes (Java/Scala)
+
+Optimization
+RDD - Manual
+DATAFRAME - Catalyst Optimizer
+DATASET - Catalyst Optimizer
+
+Performance
+RDD - Slower
+DATAFRAME - Faster
+DATASET - Faster
+
+What is sparksession?
+
+It is an entrypoint to pyspark. It lets you interact with spark functionalities (SQL, Dataframe, Streaming, etc)
+
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.appName("Demo").getOrCreate()
+
+
+Pyspark Architecture -
+spark follows a master-slave architecture
+In distributed systems master-slave also called driver-worker architecture means:
+
+One central coordinator(master) controls the workflow.
+multiple workers(slaves) execute the actual computations in parallel.
+
+In apache spark,
+the driver program acts as the master, and the executors running on worker nodes act as the slaves.
+
+Driver - Controls the execution(main program)
+cluster manager - Allocates resource (eg. YARN, Mesos, or standalone)
+Executors - Run tasks on worker nodes
+Tasks - The actual units of work
+
+Driver (Master) - which does below things - SparkContext, DAG Schedular, Task Schedular
+|
+Cluster manager -
+|               |
+worker1       worker2
+Executor 1    Executor 2
+tasks         tasks
+
+What are transformations and actions in pyspark?
+Transformation - Lazily evaluated operation that creates a new RDD (e.g, map, filter, groupByKey)
+Action - Triggers execution and returns a result(e.g - count, collect, saveAsTextFile)
+
+How do you create a DataFrame in pyspark?
+data = [("Ashish", 30), ("Ravi", 28)]
+df = spark.createDataFrame(data, ["name", age])
+
+How do you run SQL queries on a DataFrame?
+df.createOrReplaceTempView("people")
+spark.sql("SELECT * FROM people where age > 25").show()
+
+How do you optimize pyspark jobs?
+Use Dataframe over RDDs.
+Use broadcast joins for small tables.
+Cache frequently used data (df.cache())
+Avoid using UDFs unless necessary
+Repartition/coalesce data properly.
+Enable predicate pushdown
+
+What is catalyst optimizer and tungsten engine?
+Catalyst optimizer - Optimizes logical and physical query plans.
+Tungsten Engine - Handles memory management and code generation for better CPU performance.
+
+what is the Difference between repartition() and coalesce()?
+repartition(n) - increases/decreases partitions by shuffling data.
+coalesce(n) - Reduces partitions without shuffle(faster for collapsing partitions).
+
+How to handle skewed data in pyspark?
+use salting technique.
+increase parallelism.
+use broadcast joins for smaller datasets.
+
+How do you read/write data from various source?
+df = spark.read.csv("data.csv", header=True, InferSchema=True)
+df.write.parquet("output/path")
+
+How to handle missing or null values?
+df.na.fill(0) - Replace null with 0
+df.na.drop() - Drop null rows
+df.na.replace("NA", None) - Replace specific values.
+
+What is the difference between batch and stream processing in Spark?
+Batch - Processes entire dataset at once (spark core, sql)
+Stream - Processes continuous data in micro-batches (Spark Streaming/ Structured Streaming)
+
+1) read csv and perform aggregation -
+
+df = spark.read.csv("sales.csv", header=True, inferSchema=True)
+df.groupBy("region").agg({'sales': "sum"}).show()
+
+2) Filter and select specific columns
+
+df.filter(df["age"] > 30).select("name", "age").show()
+
+3) Join two dataframes
+
+df1.join(df2, df1.id == df2.emp_id, "inner").show()
+
+4) Find top N records
+
+df.orderBy(df["salary"].desc()).limit(5).show()
+
+5) remove duplicates
+
+df.dropDuplicates(["employee_id"]).show()
+
+6) Handle Null Values
+
+df.na.fill({"age": 0, "salary": 5000})
+
+7) write data to parquet
+
+df.write.mode("overwrite").parquet("output/employees.parquet")
+
+8) Broadcast join
+
+from pyspark.sql.functions import broadcast
+df1.join(broadcast(df2), "id").show()
+
+9) Pyspark window functions
+
+from pyspark.sql.window import Window
+import pyspark.sql.functions as F
+
+window = Window.partitionBy("dept").orderBy(F.desc("salary"))
+df.withColumn("rank", F.rank().over(window)).show()

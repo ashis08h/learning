@@ -1,0 +1,70 @@
+url - uniform resource locator
+https://www.amazon.com/products
+here https - protocol
+www - is subdomain
+amazon.com - domain
+/products - specific path
+collectively call it url
+
+web server - It is like a computer which is always also ON and waits for any request. when it get a request it
+decide which page it need to direct the request and return a page or data.
+
+HTTP/HTTPS - Rules for communication between browser and server.
+Request - Your browser is asking for something(a page, data).
+Response - The server's reply with what you asked for.
+Status code - A code that tells you if the request worked or failed.
+Browser - The software you use to access the websites.
+URL - The address of a webpage.
+Server - The computer that stores and runs the website.
+
+Flask handle communication between the browser and the python code.
+
+@app.route - is used to connect a path with a specific method in flask.
+
+Router function must me unique if we create same router method for multiple routes application will break.
+Routes must be readable, we should not use /pd, /us etc it should be /products, /users.
+Route method must return something.
+
+Always do not pass sensitive data through get because it append data in the URL.
+Pass sensitive data though post because it pass data in request body.
+
+always declare methods inside a comma separated string list ["GET", "post"]
+
+what is request in flask?
+It is just like a box which holds all the details what user sent.
+
+Request - Used to read what the user sends.
+Response - Send something back to the user.
+Redirect - Move the user to a different page.
+url_for - Build a route dynamically from function name.
+Session - Remember user into across pages.
+
+What is jinja 2?
+It is a template engine which is used in flas or django to show or use python variables inside html page.
+
+the difference between request.form.get('username') and request.form['username'] is 1st one is more safer to use
+if the expected value did not found then 1st one will return None but the 2nd one will crash.
+
+flash message - In flask if we wanted to show a message one time after some action performed then we
+use flash message.
+
+flash("message") in python it store one time for one request in memory.
+get_flashed_messages() return the list of messages in the html page which we have written in the
+python file in flash("message")
+
+SQL Alchemy - It is a library in python from which we perform crud operation on database in more pythonic way.
+Just like ORM (Object relational mapper)
+O - it is python object like user object, post object, etc
+R - Relation
+M - mapper - translate python code to db query.
+
+Steps to create an application in flask.
+
+1) Define feature.
+2) Project structure.
+3) App set up - spine
+4) Models
+5) Routes
+6) HTML
+7) CSS Design
+8) database init

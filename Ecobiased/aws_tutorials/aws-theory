@@ -1,0 +1,577 @@
+1) What is an IDE?
+    - A software app that provides a set of tools for software development
+        a) A code editor
+        b) Debugger
+        c) compiler
+        d) And other features that facilitate the development process.
+
+2) What is Local IDEs?
+    a) Installed on a local machine.
+    b) Requires manual steps and configuration.
+    c) Limited to local system resource
+    d) Hardware and OS dependent.
+
+3) what is Cloud-based IDEs?
+    a) Accessible from any device with internet.
+    b) Scales and project needs(CPU, Memory, Storage).
+    c) Collaborative features for real-time editing and sharing.
+    d) Pre-configured with essential tools
+    e) Integrated with AWS services for seamless deployment.
+
+4) How to configure aws cli be using IAM user access key?
+    1) Need to create a user in IAM with policies AdministratorAccess, AWSCloud9User,
+        AWSLakeFormationDataAdmin
+
+    2) After creating user need to create access key and store it in some notepad file
+        AWS Access key and AWS secret key.
+
+    3) These are the steps we need to follow after that in the windows terminal-
+        $ aws configure
+        AWS Access Key ID [None]: AKIA5PEH5RQXD5R2KVD6
+        AWS Secret Access Key [None]: tpd48HWGet1C38CxeIbeynn45k3cxpharlZBlub2/K7MDENG/bPxRfiCYEXAMPLEKEY
+        Default region name [None]: us-east-1
+        Default output format [None]: json
+
+5) What is IAM?
+    IAM - AWS Identity and Access Management
+    whatever service we interact in the AWS, we are interacting with API. AWS has API for that.
+    IAM basically provide the user, groups, role to an application to interact with AWS services
+    through API. In IAM we can assign policies to a particular user to restrict or get access of a
+    particular services of AWS.
+    In shot form IAM authenticate a request(access/deny) in AWS.
+
+    We can access AWS with three ways. -
+    1) Using console
+    2) Using cli
+    3) Using API
+
+6) How many types of user we have in AWS?
+    There are two types of users in AWS
+    1) Root user - which we create with help of email address during creating AWS account in the
+        console. It is Full unrestricted
+
+    2) IAM user - which we create in IAM services that can have friendly name like John + AWS Account
+        ID or Alias. In this user We can add or remove IAM Policies as per requirements.
+        Always advisable to use IAM users not root users after creating account, because in IAM user
+        we can add policies to restrict unnecessary interacting with any services, but Root user
+        can access all the services without any restrictions.
+
+7) What is groups in IAM?
+    The best way to assign a permission to a user through groups. We can create a groups having
+    required permissions, later we can add assign users to a particular groups which requires same
+    number of policies.
+
+8) What is EC2 host and EC2 instance in AWS?
+    EC2 is a regional service, for creating a EC2 instance we need to select a region.
+    EC2 host are managed by AWS, and on top over virtual server we manage EC2 instance.
+    Basically On the virtual server EC2 is an instance of a virtual server which have a certain
+    number of cpu, ram and memory. Apart from this EC2 instance has an operating system such as
+    windows, linux, mac os, etc on the top it we install our application and run whatever we need.
+    we have full scope whatever we want to run on our virtual server.
+
+    A selection of instance types come with varying combinations of CPU, memory, storage and networking.
+
+9) What is AMI?
+    AMI stands for Amazon machine image. An AMI defines the configuration of the instance.
+    You can customize your instance and create a custom AMI.
+
+10) What is EBS snapshot?
+    A snapshot is a point-in-time backup of an instance.
+
+11) What are the Benefits of Amazon EC2?
+    Below are the following benefits of Amazon EC2 -
+    1) Elastic computing - Easily launch hundreds to thousands of EC2 instances within minutes.
+    2) Complete control - you control the EC2 instances with full root/administrative access.
+    3) Flexible - Choice of instance types, operating systems, and software packages.
+    4) Reliable - EC2 offers very high levels of availability and instances can be rapidly commissioned
+        and replaced.
+    5) Secure - Fully integrated with amazon VPC and security features.
+    6) Inexpensive - Low cost, pay for what you use.
+
+12) How to launch Amazon EC2 Instance in a public Subnet?
+    Region -> VPC(Virtual private cloud) -> Availability zones -> (Public subnet)-> EC2 instance
+
+    For an instance the data stored in EBC volume(Virtual hard disk) Elastic blob storage.
+
+    We assign security groups also to control inbound and outbound traffic come or hit the EC2 instance,
+    which behave like firewall to the instance.
+
+    The Internet gateway enables the access form/to the internet.
+
+13) What is key value pair in AWS EC2 instance?
+    Key value pair in EC2 instance used to generate a public and secret key which is used to login
+    into EC2 instance.
+
+14) What are the EC2 instance connectivity options?
+    a) SSH/Putty
+        - supports for all the operating systems.
+        - accessed by Terminal/CLI.
+        - SSH daemon.
+        - Uses instance key pair.
+        - Port 22 must be open.
+        - Anyone with key pair can access the instance.
+
+    b) RDP
+        - Supports for windows only.
+        - Accessed by desktop/visual
+        - Remote desktop service
+        - Require RDP client
+        - Port 3389 must be open
+        - Need username and password to login
+
+    c) EC2 instance connect
+        - supports for all operating systems.
+        - accessed by Terminal/CLI/Browser.
+        - SSH daemon.
+        - Temporary key pair.
+        - Port 22 must be open.
+        - IAM access control via policy.
+
+    d) Session Manager
+        - Supports for all operating systems.
+        - accessed by terminal/CLI.
+        - SSM agent.
+        - IAM access control.
+        - No port must be open.
+        - IAM access control via policy.
+
+15) How to RDP to windows machine?
+    - Before RDP we need to add RDP in inbound security deposits.
+
+16) How to connect other services from EC2 instance?
+    There are several scenario where we connect other services to my EC2 instance such as
+    storing data of my instance into database or some file storage.
+
+    There are multiple ways to connect other services from EC2 instance -
+    1) Using Access keys
+        In this Access keys are associated with IAM user account and the account will have their
+        policies. So the access key will be stored into the file system of instance and then
+        instance will check if the user associated with that access key has permission to access
+        other services or not such as s3 bucket, If that user has access then it will connect.
+        This way is not very much secure because we are storing access key in the file system of
+        instance. If any attackers attack to instances they can easily hack other services data also
+        which is attached to that instance.
+
+    2) Instance Profile -
+        With help of IAM Role we connect the EC2 instance with other services.
+        In this way we do not store any credentials into instance file system.
+        This is pretty much secure way.
+
+17) How to get the list of file storage directory or file list in the s3 bucket?
+    aws s3 ls
+    command to create a new bucket in s3
+    aws s3 mb s3://mytestbucket34q3r3f4d
+
+    when we connect with s3 using access key then after configure if we go to aws directory
+    cd ~/.aws then in the credentials file we can see the access key and secret key in plain text
+    which is un secure.
+
+    rm -rf * to delete everything in a current dir.
+
+18) How to connect EC2 with S3 bucket more secure way than access key?
+
+    Since to connect EC2 with other services with help of access key is not secure we can go by
+    role method.
+    a) Create a role in IAM.
+    b) Assign particular permissions as per requirement for example S3ReadOnlyAccess.
+    c) Select the instance and assign role to that instance.
+    Note - While creating Role we need to select EC2 in the use case dropdown.
+
+    command to remove a bucket in the s3
+    aws s3 rb s3://mytestbucket34q3r3f4d --force
+
+19) What is VPC (Virtual private cloud)?
+    A VPC is a logically isolated portion of AWS cloud within a region.
+    Region - > VPC -> Availability Zones - Public subnet -> EC2 instance
+
+    Subnets are created within Availability zones.
+    An Internet gateway which is used to connect internet is attached to a VPC. 1 gateway per VPC.
+    When we send signal outside to internet we call it Egress traffic.
+    When we take signal inside from internet we call it ingress traffic.
+
+    we can create multiple VPC inside an availability zone by default there are 5 VPC which we
+    can create inside an availability zone but we can request to increase it.
+
+    Each VPC has different block of IP address we call it CIDR IP Address where CIDR stands for
+    Classless Inter domain routing.
+
+    Each subnet has a block of IP Addresses from CIDR block.
+
+20) What are the VPC components?
+
+    Virtual Private Cloud (VPC) - A logically isolated virtual network in the AWS cloud.
+    Subnet - A segment of VPC's IP address range where you can place groups of isolated resources.
+    Internet Gateway/Engress- Only Internet Gateway - The amazon VPC side of a connection to
+        the public Internet of IPV4/IPV6.
+    Router - Router interconnect subnets and direct traffic between internet gateways, virtual private
+        gateways, NAT Gateways and Subnets.
+    Peering Connection - Direct private connection between two VPCs.
+    VPC Endpoints - Private connection to public AWS services.
+    NAT Instance - Enables Internet access for EC2 instances in private subnets managed by you.
+    NAT Gateway - Enables Internet access for EC2 instances in private subnets managed by AWS.
+    Virtual Private Gateway - The amazon VPC side of a virtual private network (VPN) connection.
+    Customer Gateway - Customer side of a VPN connection.
+    AWS Direct connect - High speed, high bandwidth, private network, connection from customer to AWS.
+    Security group - Instance-level firewall.
+    Network ACL - Subnet-level firewall.
+
+21) Explain S3 bucket in detail.
+
+    A bucket is a container for objects, where we store onjects.
+    In S3 bucket we store files such as word, JPEG, pdf, mp4 as object.
+    We can store millions of objects inside a bucket.
+    S3 bucket is highly scalable.
+
+    We can access our objects based on URLs
+    https://bucket.s3.aws-region.amazonaws.com/key
+    where bucket would be the name of bucket
+    aws-region would be the name of the region where we create bucket
+    key is actually the name of file in s3 bucket.
+    In S3 bucket we store object in form of key value pair where key is the name of file and
+    value is the value of that file itself.
+
+    Rest API
+    Rest - stands for representational state transfer
+    API - stands for Application Programing Interface.
+
+22) Key points on Amazon Simple Storage Service(S3).
+
+    a) You can store any type of file in S3.
+    b) Files can be anywhere from 0 bytes to 5 TB individually.
+    c) There is unlimited storage available.
+    d) S3 is a universal namespace so bucket name should be unique globally.
+    e) However, you create your buckets within a REGION.
+    f) It is a best practise to create buckets in a regions that are physically closest to
+        to your users to reduce latency.
+    g) There is no hierarchy for objects within a bucket.
+    h) Delivers strong read-after-write consistency.
+    i) Folders can be created within folders.
+    j) Buckets cannot be created within other buckets.
+    k) An objects consists of:
+        - Key(Name of the object)
+        - Version ID
+        - Value
+        - Metadata
+        - Subresources
+        - Access control information
+    AWS S3 is a public service. It is not placed under any VPC and it is always get accessed though
+    the internet.
+
+21) How to access s3 bucket from VPC?
+    There are two way to do that
+    a) Using Internet gateway - Since AWS S3 is a public service which required Internet so in the
+        VPC we can attach internet gateway and then we can connect with S3.
+
+    b) Using S3 Gateway Endpoint we can access the S3 bucket without internet access using private
+        connection.
+
+22) What is a S3 bucket?
+    S3 bucket is a container which holds multiple objects. Objects are nothing but the files which
+    we can store there. Bucket can we created inside a region. Your data will be stored under that
+    particular region where you have created it, unless you request to copy data from one region
+    to another.
+
+    command to get list of object inside a bucket -
+        aws s3 ls s3://test-bucket-30121995 where test-bucket-30121995 is name of bucket.
+
+    command to get list of bucket in the s3 bucket -
+        aws s3 ls
+
+    command to copy a file from one place to another place -
+        aws s3 cp abc.txt s3://<bucket_name>
+
+23) What is SDK?
+    SDK stands for software development kit. It is a set of preconfigured tools and libraries which
+    you can easily use it in the development.
+
+    Boto3 is a also a SDK for AWS which allow us to write python code that interacts with
+    AWS services.
+    Boto3 is just like an intermediator between developers and the AWS services which helps
+    to interact with AWS services API Including S3, EC2, DynamoDB, CloudWatch.
+    Basically we use Boto3 SDK to automate AWS services.
+
+24) How to interact with AWS Boto3 SDK?
+
+    We can interact with AWS services with Boto3 by following ways -
+
+    Resource -
+        Resource is a high level object oriented API
+        Represents with AWS Service objects (S3 bucket, ec2 instance)
+        Allows action directly on objects
+        Use When you prefer a more pythonic and concise interface
+
+        Example -
+        import boto3
+
+        instance_id = 'your-instance-id'
+        ec2 = boto3.resource('ec2')
+        instance = ec2.Instance(instance_id)
+        instance.start()
+
+    Client -
+        We use client when you need fine-grained control and access to all available operations.
+        It is a lower level, service oriented API.
+        Provides access to all AWS service actions.
+
+        Example -
+        import boto3
+
+        instance_id = 'your-instance-id'
+        client = boto3.client('ec2')
+        response = client.describe_instances(InstanceIds=[instance_id])
+
+        tags = response['Reservations'][0]['Instances'][0]['Tags']
+
+        for tag in tags:
+        print(f"{tag['key']}: {tag['value']}")
+
+25) What is CRUD?
+    CRUD is an acronym which stands for create read update and delete.
+    For basic operations that can be performed on data in a database or a data service like S3.
+
+    # create a bucket -
+    s3.create_bucket(
+        Bucket='dct-crud-1',
+        CreateBucketConfiguration={
+            'LocationConstraint': 'us-west-2'
+        }
+    )
+
+    # read a bucket -
+    obj = s3.Object('dct-crud-1', 'file_1.txt')
+    body = obj.get()['Body'].read()
+
+    # Update a bucket -
+    s3.Object('dct-crud-1', 'file_1.txt').put(
+        Body=open('file_2.txt', 'rb')
+    )
+
+    # Delete a bucket -
+    bucket = s3.Bucket('dct-crud-1')
+    bucket.delete()
+
+    Note - Bucket name does not consists under score, we can use hyphens.
+        We can not delete a bucket which is not empty, so first we need to delete all the files inside
+        a bucket then we can delete the bucket.
+
+26) Explain EC2 basics and Boto3.
+
+    EC2(Elastic compute cloud)
+        EC2 is a core component of the AWS platform.
+        It has resizable, scalable, compute capacity in the cloud.
+        It Simplifies the set up and scaling of virtual servers.
+        It works in conjunction with Amazon VPC to provide security and robust networking functionality.
+
+    Using Boto3 with EC2
+        With help of EC2 we automates and streamline tasks operations.
+        You can launch and manage EC2 instances using python code.
+        There are two way to do above things using Resources and client
+            With help of above two ways we can do below things -
+                create one or more new instances.
+                Flexible because of many parameters.
+        we have below important methods -
+            run_instances() Client Method.
+            create_instances() Resource Method.
+
+27) Explain create_instances method of boto3.
+    new_instance = ec2.create_instances(
+        ImageId='ami-0889a44b331db0194',
+        InstanceType='t2-micro',
+        MinCount=1,
+        MaxCount=2,
+        Placement={
+            'AvailabilityZone': 'us-east-1'
+        },
+        SecurityGroupsIds=[
+            'sg-076869e06e0541d6b',
+        ],
+        KeyName='DCT-3',
+        SubnetId='subnet-08a488423a06d2980',
+        UserData="#!/bin/bash\necho 'Hello World!' > /home/ec2-user/hello.txt\n",
+        TagSpecifications=[
+            {
+                'ResourceType': 'instance',
+                'Tags': [
+                    {
+                        'Key': 'Name',
+                        'Value': 'My Linux Instance'
+                    }
+                ]
+            }
+        ]
+    )
+
+    Note -
+        If you don't specify a subnet ID, a default subnet from default VPC will be chosen.
+
+        If you don't specify a private IPV4 address, AWS will choose one from the IPV4 range from
+        of your subnet.
+
+        If you don't specify a security group ID, AWS uses the default security group.
+
+        You can create a launch template, which is a resource that contains the parameter to
+        launch an instance.
+
+        An Instance is ready fo you to use when it's in the running state.
+
+28) How to manage an instance?
+
+    We can manage instances using resource by reference the instance by passing the instance ID
+    we Call operations on an instance using an action -
+
+    - attach_volume
+    - create tags
+    - delete tags
+    - monitor
+    - reboot
+    - reload
+    - start
+    - stop
+    - terminate
+
+    # Example to stop an instance
+    ec2.Instance(instance_id).stop()
+
+    # Example to start an instance
+    ec2.Instance(instance_id).start()
+
+    # Terminate an instance
+    ec2.Instance('i-09ecbf06fc2fa097e').terminate()
+
+29) What is VPC?
+    VPC stands for Virtual Private Cloud.
+    It is a scalable and highly configurable AWS service that provides networking functionality.
+    It is a customizable logically isolated section of the AWS cloud.
+    Including selection of your own IP address range, creation of subnets, and configuration of
+    route tables and network gateways into which you can launch AWS resources.
+
+    Boto3
+        VPC and EC2 Relation - logical grouping from an API design perspective.
+
+30) Explain VPC Creation and Management.
+    You can create multiple VPCs
+        Helpful for managing separate environments.
+    creating and tagging a VPC.
+        create_vpc(CidrBlock='10.0.0.0/16')
+        create_tags(**kwargs)
+
+    Methods used with VPCs include
+        create tags, create subnet, create internet gateway, create route table, create vpc,
+        create route
+
+31) What is Amazon RDS services?
+    RDS - RDS allows you to run isolated database environments in the cloud.
+    It supports MySQL, PostgreSQL, MicrosoftSQL, MariaDB, Amazon Aurora
+    RDS is a managed service that takes care of tedious database administration task such as
+        - Backups
+        - Software Patching
+        - Monitoring
+        - Scaling
+    It provides multiple layers of security, including:
+        - Network Isolation
+        - Encryption at rest and transit
+        - Fine-grained access control using(IAM)
+    Use case -
+        E-commerce platforms
+        Customer relationship management apps (CRM)
+
+32) What is RDS: Amazon Aurora Serverless?
+    It is an on-demand version of Amazon Aurora with auto-scaling capabilities.
+    Which is managed via RDS that handles provisioning, patching, backup, restore, and other tasks
+    in the background.
+
+    It removes complexity of provisioning and managing database capacity.
+    It seamlessly scale and compute memory capacity.
+    It is Highly available. Built on distributed, fault-tolerant, self-healing aurora storage
+    with 6 way replication to protect against data loss.
+
+    It is cost effective - pay only for the resources you consume.
+    Aurora serverless only works with Mysql and PostreSQL
+    The required computing capacity is configured via Aurora capacity units (ACUs), which are combination
+    of virtual CPUs and memory.
+    1 ACU has approximately 2 GiB of memory.
+
+    Use case -
+    iRobot
+
+    There are two version of aurora serverless
+    Aurora serverless V1 and Aurora serverless V2
+
+    Aurora serverless V1 -
+    - Suitable for apps without frequent traffic
+    - Can cut capacity to zero ACUs during idle periods
+    - Scale up latency (cold start) - that takes few seconds or minutes to start.
+    - Scales by doubling ACUs (1, 2, 4, 8, 16, ...256)
+    - Best for test and dev environment.
+    - It has console query editor.
+    - Its cost about $0.06 an hour per ACU.
+
+    Aurora Serverless v2 -
+    - Supports all features of aurora.
+    - Suitable for production environments.
+    - Instant scaling to hundreds of thousands of transactions per second.
+    - Scales in increments of 0.5 ACUs.
+    - Cannot cut capacity to zero.
+    - Does not support the query editor.
+    - About $0.2 an hour per ACU.
+
+    Boto3
+    - RDS Client
+    - create_db_cluster()
+    - describe_db_clusters()
+    - modify_db_cluster()
+    - delete_db_cluster()
+
+    Sample code -
+    response = rds.create_db_cluster(
+        Engine='aurora-mysql',
+        EngineVersion='5.7.mysql_aurora.2.08.3',
+        DBClusterIdentifier=db_cluster_id,
+        MasterUsername=username,
+        MasterUserPassword=password,
+        DatabaseName='rds-hol-db',
+        DBSubnetGroupName=db_subnet_group,
+        EngineMode='serverless',
+        EnableHttpEndpoint=True,
+        ScalingConfiguration={
+            'MinCapacity': 1 # Minimum ACU
+            'MaxCapacity': 8, # Maximum ACU
+            'AutoPause': True,
+            'SecondsUntilAutoPause': 300
+        }
+    )
+    We can work on RDS via client only we do not have resource to work with RDS.
+
+33) What is ACU?
+    ACU stands for Aurora capacity units, which is the unit of measure for Aurora serverless v2.
+
+34) What is Amazon lambda functions?
+    It is a serverless compute service that automatically runs your code in response to events
+    and manages underlying compute resources fo you.
+    It also helps to scales in response to each trigger, It is highly available infrastructure and
+    the best part is users need to only pay for the compute time and number of requests that you
+    consumes.
+
+35) What are the supported languages for Amazon Lambda function?
+    Ruby, C#, Java, Go, Python, Node
+
+36) Explain a common use case of lambda function in your projects.
+
+    1) In my project I used to get bunch of jpeg files. I used to transform those files and upload to s3
+    bucket. Since those files are more in size so I have written a lambda function which is used
+    to compress those files and move to another path.
+
+    2) In one of my project I used to store the logs. To make it more readable I have written a lambda
+    function which is used to filter those logs as per dates and store with help of pandas library.
+
+37) Why Lambda is important?
+    - More efficient code execution.
+    - Lambda's serverless nature lets developers focus more on their code and less on infrastructure
+        management.
+    - Quicker deployment times.
+
+38) Why Python?
+    - Readability
+    - Extensive library such as pandas, pillow
+    - Python simplicity + power of lambda give us robust, scalable serverless applications
+
