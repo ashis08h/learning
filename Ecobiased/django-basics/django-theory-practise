@@ -394,7 +394,7 @@ Ans - Signals in django are a mechanism which is used to notify all the receiver
     3)  django.db.models.signals.pre_delete
         django.db.models.signals.post_delete
 
-    4)  django,db.models.signals.m2m_changed
+    4)  django.db.models.signals.m2m_changed
         when ManyToManyField change
 
     5)  django.core.signals.request_started
@@ -570,11 +570,8 @@ Microservices is an architectural style where a large application is broken down
 services, each responsible for a specific business functionality. These services communicate with each other
 via API(usually REST or messaging queues.)
 
-Each microservice is
-Independently deployable
-Developed using its own tech stack
-Managed by a small team
-Scalable on its own
+Each microservice is Independently deployable Developed using its own tech stack Managed by a small team
+Scalable on its own.
 
 Example - Imagine you're building an e-commerce platform like Amazon. You can split the platform into
 microservices like
@@ -601,7 +598,7 @@ In django views are the part of your application that receives HTTP requests and
 1) Function based view - A function based view is just a python function that takes a request and returns a
 response.
 
-2) Aclass based view is a python class that inherits from django's builtin view classes and define methods
+2) A class based view is a python class that inherits from django's builtin view classes and define methods
 like get(), post() etc.
 
 Key difference -
@@ -621,7 +618,7 @@ Syntax - Object orientation class.
 structure - Logic split by HTTP methods (GET, POST).
 customization - Easier Via inheritance and mixins.
 Readability - Better for complex views.
-Reusability - Cn use inheritance and mixins
+Reusability - Can use inheritance and mixins
 Decorators - slightly more complex
 Maintainability - clean and DRY for large apps.
 
@@ -660,7 +657,7 @@ Crontab - Crontab is a unix-based job scheduler used to run tasks at fixed times
 
 Why use crontab?
 Schedule a scripts or command at regular interval.
-useful for system-level or one-off django scripts like -
+useful for system-level or on-off django scripts like -
 daily backup
 auto email reminder
 expiring old records

@@ -160,6 +160,28 @@ Inheritance
 Polymorphism
 Encapsulation
 
+Abstraction - abstraction is a process of hiding internal implementation details and showing only the necessary
+features of an object.
+It helps the user interact with an object without knowing how it works internally.
+Abstraction means showing only what is necessary and hiding the complexity.
+
+Real life example - when you drive a car we press accelerator  - car moves
+you don't need to know how engine, pistons, fuel injection works.
+All internal complexity is hidden. This is abstraction
+
+example - len("hello")
+
+you do not know the internal logic of len()
+you only use the function
+this is abstraction
+Python supports abstraction with help of ABC module and abstractmethod decorator.
+
+Is abstraction and encapsulation are same?
+No both are not the same
+In abstraction we hide the internal logic but in encapsulation we hide the internal data(variable).
+Encapsulation is achieved by access modifer or specifier but abstraction is achieved by ABC module and
+abstractmethod decorator.
+
 Operator overloading -
 Operator overloading is a feature in python where we redefined the behaviour of mathematical operator
 and comparison operator.
@@ -1111,5 +1133,86 @@ ORM automatically escapes input → safe.
     Django ORM, SQLAlchemy, Hibernate, Entity Framework
     are safe by default.
 
+what is the difference between module, package and library?
 
+A module is a single python file(.py) that contains functions, classes, or variables you can import
+and use. We can say it is a smallest unit of code organization, only one .py file, used to locally
+group related functions.
 
+example -
+math_utils.py
+
+A package is a directory that contains multiple modules and an __init__.py file.
+data_processing/
+    __init__.py
+    cleaner.py
+    transformer.py
+It is a directory containing multiple modules. __init__.py tells python is a package. It helps to
+organize large codebase.
+
+A Library is a collection of packages and modules designed to provide reusable functionality. It is
+usually installed via pip.
+
+Example - requests, django, numpy
+
+django/
+    __init__.py
+    core/
+        __init__.py
+        handlers.py
+        signals.py
+    db/
+        models.py
+Large collection of packages, provides full features (web framework, math toolkit, etc)
+Must be installed (eg - pip install django)
+
+What is the difference between horizontal scaling and vertical scaling when to use which one?
+In AWS vertical scaling means upgrading the server to a more powerful one.
+
+You can increase the capacity of a single EC2 instance by changing
+instance type - t3.medium - t3.xlarge - m5.4xlarge
+CPU, RAM, Disk, Network performance
+You still have one machine, but it becomes bigger and more powerful.
+
+pros -
+Easy to do (change EC2 instance type and restart)
+no code change needed
+good for legacy systems that can't run on multiple machines.
+
+cons -
+Downtime required to upgrade
+there is a hardware limit(you can only scale a machine so far)
+single point of failure
+
+When to use vertical scaling -
+When you have small traffic increase
+your app is not distributed or can not run on multiple servers.
+you need a quick short - term fix.
+
+Horizontal scaling
+Horizontal scaling means adding more servers.
+You can increase capacity by adding more EC2 instances behind a loader balancer.
+
+Instead of 1 big machine you can run many smaller instances, such as
+2 instances - 5 instances - 20 instances
+behind an application load balancer(ALB)
+controlled by auto scaling group(ASG)
+
+pros -
+Highly available (no single point of failure)
+handles large or unpredictable traffic
+no downtime
+works well with microservices and distributed systems.
+scales automatically based on CPU/memory/network
+
+cons -
+Requires stateless application design
+(session should not be stored on machine - use redis, RDS, S3)
+More complex architecture
+requires load balancer and asg setup.
+
+Use horizontal scaling when
+traffic increases significantly
+you need 24/7 uptime
+app must survive machines failures
+long-term scalability required.
